@@ -1,0 +1,11 @@
+# Data file - published government data, not ours to redistribute
+*.gz
+*.jsonl
+
+# PyCharm's local settings - machine-specific, not project code
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
