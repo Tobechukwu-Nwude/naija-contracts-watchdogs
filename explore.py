@@ -1,7 +1,26 @@
 import gzip
 import json
 
-with gzip.open("nigeria_portal_full.jsonl.gz", "rt", encoding="utf-8") as f:
-    line = f.readline()
-    record = json.loads(line)
-    print(json.dumps(record, indent=2))
+total = 0
+tender_count=0
+awards_count=0
+contracts_count=0
+
+with gzip.open("nigeria_portal_full.jsonl.gz","rt", encoding="utf-8") as f:
+    for line in f:
+        record = json.loads(line)
+
+        total +=1
+
+        if "tender" in record:
+            tender_count +=1
+
+        if "awards" in record:
+            awards_count +=1
+
+        if "contracts" in record:
+            contracts_count +=1
+print("Total records: ", total)
+print("With tender: ", tender_count)
+print("With awards: ", awards_count)
+print("With contracts: ", contracts_count)
