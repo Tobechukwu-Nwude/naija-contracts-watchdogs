@@ -6,6 +6,7 @@ tender_count = 0
 awards_count = 0
 contracts_count = 0
 planning_count = 0
+space_count = 0
 
 with gzip.open("nigeria_portal_full.jsonl.gz", "rt", encoding="utf-8") as f:
     for line in f:
@@ -25,8 +26,13 @@ with gzip.open("nigeria_portal_full.jsonl.gz", "rt", encoding="utf-8") as f:
         if "planning" in record:
             planning_count += 1
 
+        if "name" in record["buyer"]:
+            if record["buyer"]["name"].endswith(" "):
+                space_count += 1
+
 print("Total records: ", total)
 print("With tender: ", tender_count)
 print("With awards: ", awards_count)
 print("With contracts: ", contracts_count)
 print("With planning keys: ", planning_count)
+print("Number of names that end with spaces", space_count)
